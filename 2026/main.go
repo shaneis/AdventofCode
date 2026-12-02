@@ -4,13 +4,19 @@ import (
 	_ "embed"
 	"fmt"
 	d1 "github.com/shaneis/AdventOfCode/2026/day01"
+	d2 "github.com/shaneis/AdventOfCode/2026/day02"
 )
 
 //go:embed day01\input.txt
-var input string
+var inputDay01 string
+
 const N int = 3
 
+//go:embed day02\input.txt
+var inputDay02 string
+
 func main() {
-	fmt.Printf("Day 01 - part 01: %d\n", d1.Part1(input, N))
-	fmt.Printf("Day 01 - part 02: %d\n", d1.Part2(input, N))
+	fmt.Printf("Day 01 - part 01: %d\n", d1.Part1(inputDay01, N))
+	fmt.Printf("Day 01 - part 02: %d\n", d1.Part2(inputDay01, N))
+	fmt.Printf("Day 02 - part 01: %d\n", d2.Part1(inputDay02))
 }
