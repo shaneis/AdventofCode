@@ -1,18 +1,24 @@
 package day02
 
 import (
-	// "fmt"
 	"strings"
+	"slices"
 )
-
-const line string = "roygbv"
 
 var stringLen = []string{"r", "o", "y", "g", "b", "v"}
 
 func Part1(s string) int {
 	todo := parseList(s)
-	steps := countSteps(line, todo)
+	steps := countSteps(stringLen, todo)
 	return steps
+}
+
+func Part2(s string) int {
+	todo := parseList(s)
+	stepCounts := getStepCounts(stringLen)
+	maxStepsOrder := getMaxStepsOrder(todo, stepCounts)
+	maxSteps := countSteps(stringLen, maxStepsOrder)
+	return maxSteps
 }
 
 func parseList(s string) []string {
@@ -27,22 +33,27 @@ func parseList(s string) []string {
 	return result
 }
 
-func countSteps(line string, todo []string) int {
-	/*
-	stepsReq := make(map[string]int, len(line))
-	for _, origin := range stringLen {
-		for steps, dest := range stringLen {
-			if origin == dest {
-				stepsReq[origin] = len(stringLen)
-			} else {
-				stepsReq[origin] = steps
-			}
-		}
-	}
-	fmt.Printf("stepsReq = %v\n", stepsReq)
-	*/
-				
+func getStepCounts(s []string) map[string]map[string]int {
+	fromMap := make(map[string]map[string]int, len(s))
+	doubleS := make([]string, 2*len(s))
+	copy(doubleS[:len(s)], s)
+	copy(doubleS[len(s):], s)
 
+	for i := 0; i < len(s); i++ {
+		toCount := make(map[string]int, len(s))
+		for j := i+1; j < len(doubleS); j++ {
+			if _, alreadyExists := toCount[doubleS[j]]; alreadyExists {
+				continue
+			}
+			
+			toCount[doubleS[j]] = j-i
+		}
+		fromMap[s[i]] = toCount
+	}
+	return fromMap
+}
+
+func countSteps(line, todo []string) int {
 	stepsTaken := 0
 	currPos := 0
 	for i := range todo {
@@ -55,7 +66,7 @@ func countSteps(line string, todo []string) int {
 				remainder = currPos - steps 
 				currPos = 0
 			}
-			if string(line[currPos]) == todo[i] {
+			if line[currPos] == todo[i] {
 				found = true
 				if remainder == 0 {
 					steps = currPos - steps
@@ -67,4 +78,17 @@ func countSteps(line string, todo []string) int {
 		stepsTaken += steps
 	}
 	return stepsTaken
+}
+
+func getMaxStepsOrder(s []string, cnts map[string]map[string]int) []string {
+	slices.SortFunc(s, func(a, b string) int {
+		// backwards, cause we want desc
+		if cnts["r"][a] > cnts["r"][b] {
+			return -1
+		} else if cnts["r"][a] < cnts["r"][b] {
+			return 1
+		} else {
+			return 0
+		}})
+	return s
 }

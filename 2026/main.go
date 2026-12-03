@@ -19,4 +19,5 @@ func main() {
 	fmt.Printf("Day 01 - part 01: %d\n", d1.Part1(inputDay01, N))
 	fmt.Printf("Day 01 - part 02: %d\n", d1.Part2(inputDay01, N))
 	fmt.Printf("Day 02 - part 01: %d\n", d2.Part1(inputDay02))
+	fmt.Printf("Day 02 - part 02: %d\n", d2.Part2(inputDay02))
 }
