@@ -10,16 +10,21 @@ func Part1(s string) int {
 	return squareCount
 }
 
+func Part2(s string) int {
+	forestTiles, forestStride := parseForestMap(s)
+	squareCountWithRotation := countSquaresWithRotation(forestTiles, forestStride)
+	return squareCountWithRotation
+}
+
 func parseForestMap(forest string) ([]string, int) {
+	forest = strings.ReplaceAll(strings.TrimSpace(forest), "\r", "")
 	lns := strings.Split(forest, "\n")
-	result := make([]string, 0, len(lns)+len(lns[0]))
+	result := make([]string, 0, len(lns)*len(lns[0]))
 	for i := range lns {
 		chars := strings.Split(lns[i], "")
-		for _, c := range chars {
-			result = append(result, c)
-		}
+		result = append(result, chars...)
 	}
-	return result, len(lns[1])
+	return result, len(lns[0])
 }
 
 func countSquares(s []string, stride int) int {
@@ -34,16 +39,46 @@ func countSquares(s []string, stride int) int {
 			if i+(stride*squareSize)+squareSize >= len(s) {
 				break
 			}
-
-			topLeft := s[i]
-			topRight := s[i+squareSize]
-			bottomLeft := s[i+(stride*squareSize)]
-			bottomRight := s[i+(stride*squareSize)+squareSize]
-			if topLeft == "#" &&
-				topRight == "#" &&
-				bottomLeft == "#" &&
-				bottomRight == "#" {
+			topLeftTile := s[i]
+			topRightTile := s[i+squareSize]
+			bottomLeftTile := s[i+(stride*squareSize)]
+			bottomRightTile := s[i+(stride*squareSize)+squareSize]
+			if topLeftTile == "#" &&
+				topRightTile == "#" &&
+				bottomLeftTile == "#" &&
+				bottomRightTile == "#" {
 				squareCount++
+			}
+		}
+	}
+	return squareCount
+}
+
+func countSquaresWithRotation(s []string, stride int) int {
+	width := stride
+	height := len(s) / stride
+
+	isTree := func(row, col int) bool {
+		if row < 0 || row >= height || col < 0 || col >= width {
+			return false
+		}
+		return s[row*stride+col] == "#"
+	}
+
+	squareCount := 0
+	for i := range s {
+		if s[i] != "#" {
+			continue
+		}
+		row, col := i/stride, i%stride
+
+		for dr := 0; dr < height; dr++ {
+			for dc := 1; dc < width; dc++ {
+				if isTree(row+dr, col+dc) && // B
+					isTree(row+dc, col-dr) && // D
+					isTree(row+dr+dc, col+dc-dr) { // C
+					squareCount++
+				}
 			}
 		}
 	}

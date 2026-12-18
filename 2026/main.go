@@ -24,4 +24,5 @@ func main() {
 	fmt.Printf("Day 02 - part 01: %d\n", d2.Part1(inputDay02))
 	fmt.Printf("Day 02 - part 02: %d\n", d2.Part2(inputDay02))
 	fmt.Printf("Day 03 - part 01: %d\n", d3.Part1(inputDay03))
+	fmt.Printf("Day 03 - part 02: %d\n", d3.Part2(inputDay03))
 }
